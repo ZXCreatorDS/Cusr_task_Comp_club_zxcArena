@@ -56,9 +56,9 @@
 | Язык | Kotlin 2.0.21 |
 | UI | Jetpack Compose, Material 3, Material Icons |
 | Архитектура | MVVM: Compose → ViewModel → Repository → SQLite |
-| База данных | SQLite 3, `SQLiteOpenHelper`, чистый SQL |
+| База данных | Room 2.6.1 (SQLite): сущности, DAO, `@DatabaseView` |
 | Целостность | 10 таблиц, 12 триггеров, 6 представлений, транзакции, `FOREIGN KEY`, `CHECK` |
-| Сборка | Gradle 8.9, AGP 8.7.3, JDK 17 |
+| Сборка | Gradle 8.9, AGP 8.7.3, KSP, JDK 17 |
 | Платформа | Android 7.0+ (`minSdk 24`), `targetSdk 35` |
 
 ## Архитектура
@@ -66,8 +66,11 @@
 ```
 app/src/main/java/com/zxc/arena/
 ├── data/
-│   ├── DatabaseHelper.kt     # создание БД, разбор SQL-скриптов из assets
-│   └── ClubRepository.kt     # запросы, транзакции, отчёты
+│   ├── Entities.kt            # 10 сущностей Room
+│   ├── Daos.kt                # DAO с запросами
+│   ├── Views.kt               # 6 представлений через @DatabaseView
+│   ├── AppDatabase.kt         # база, callback, триггеры и начальные данные
+│   └── ClubRepository.kt      # транзакции и бизнес-операции
 ├── model/Models.kt           # модели строк таблиц и представлений
 ├── ui/
 │   ├── screens/              # 7 экранов и диалоги
